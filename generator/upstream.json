@@ -1,0 +1,40 @@
+{
+  "name": "libdatachannel",
+  "repository": "https://github.com/paullouisageneau/libdatachannel",
+  "version": "0.25.0",
+  "tag": "v0.25.0",
+  "commit": "af4d275e6a61ba3da7ed83dec8d2edb63f51a2bc",
+  "license": "MPL-2.0",
+  "licenseFile": "../native/LICENSE-libdatachannel.txt",
+  "sourceArchive": {
+    "url": "https://github.com/paullouisageneau/libdatachannel/archive/refs/tags/v0.25.0.tar.gz",
+    "sha256": "319a49bce81255bbac4ee28d1e3a8e12b1466030705319de4a4ed566541dc34a"
+  },
+  "windowsX64ReleaseArchive": {
+    "url": "https://github.com/paullouisageneau/libdatachannel/releases/download/v0.25.0/libdatachannel-v0.25.0-windows-x64.zip",
+    "sha256": "9b7b0bc1446af329290adccde2bc17034991b09ec23321e64115ac8fd9330e52"
+  },
+  "vendoredHeaders": {
+    "native/headers/rtc/rtc.h": {
+      "sha256": "ef9fbb59fbe9f99d7b0cf15812609e992c1f62625b14135d3a4827a9b62f86c3",
+      "note": "LF form from the source archive; byte-identical to include/rtc/rtc.h in the v0.25.0 source archive. The windows-x64 release zip carries the same text with CRLF endings."
+    },
+    "native/headers/rtc/version.h": {
+      "sha256": "b5fe0afaab63387faab37f905c7e4d2443245badd27b92dd1c6edc3d03c4ded0",
+      "note": "LF form from the source archive; byte-identical to include/rtc/version.h in the v0.25.0 source archive. The windows-x64 release zip carries the same text with CRLF endings."
+    }
+  },
+  "generator": {
+    "name": "ClangSharpPInvokeGenerator",
+    "packageId": "ClangSharpPInvokeGenerator",
+    "version": "23.1.5",
+    "clangVersion": "23.1.5",
+    "clangCommit": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+    "toolManifest": "../.config/dotnet-tools.json"
+  },
+  "features": {
+    "RTC_ENABLE_MEDIA": 1,
+    "RTC_ENABLE_WEBSOCKET": 1,
+    "CAPI_STDCALL": "not defined (Cdecl)"
+  }
+}
