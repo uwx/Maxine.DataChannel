@@ -2,6 +2,8 @@ name: Publish NuGet package
 
 on:
   push:
+    branches:
+      - master
     tags:
       - 'v*'
 
@@ -19,14 +21,19 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Validate version
+      - name: Determine package version
         id: version
         shell: bash
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          if [[ ! "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
-            echo "Tag must be vMAJOR.MINOR.PATCH with an optional prerelease suffix" >&2
-            exit 1
+          if [[ "$GITHUB_REF_TYPE" == branch ]]; then
+            prefix="$(dotnet msbuild src/Maxine.DataChannel/Maxine.DataChannel.csproj -getProperty:VersionPrefix)"
+            version="${prefix}-ci.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
+          else
+            version="${GITHUB_REF_NAME#v}"
+            if [[ ! "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
+              echo "Tag must be vMAJOR.MINOR.PATCH with an optional prerelease suffix" >&2
+              exit 1
+            fi
           fi
           echo "value=$version" >> "$GITHUB_OUTPUT"
       - name: Build and pack

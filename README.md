@@ -14,7 +14,7 @@ libdatachannel is MPL-2.0; its native dependencies have their own licenses. Appl
 
 ### Publishing
 
-Push a `vMAJOR.MINOR.PATCH` tag for a stable package, or a tag such as `v1.2.3-rc.1` for a NuGet prerelease. The `nuget.yml` workflow builds the tagged commit and publishes that version through NuGet trusted publishing; no long-lived API key is needed.
+Every push to `master` publishes a prerelease named `<VersionPrefix>-ci.<run number>.<attempt>` (currently `1.0.0-ci.1.1`). Set `VersionPrefix` in the project when starting a new release series. Push a `vMAJOR.MINOR.PATCH` tag for a stable package, or a tag such as `v1.2.3-rc.1` for a named prerelease. The `nuget.yml` workflow publishes through NuGet trusted publishing; no long-lived API key is needed.
 
 On nuget.org, configure a trusted publishing policy for the eventual GitHub repository, workflow file `nuget.yml`, and package ID `Maxine.DataChannel`. Set the repository's `NUGET_USER` Actions secret to the NuGet account or organization username that owns the policy. Configure the policy to allow publishing new packages as well as new versions if this is the package's first release. See [NuGet trusted publishing](https://aka.ms/nuget/trusted-publishing).
 
